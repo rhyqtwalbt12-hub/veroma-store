@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الدردشة مع الذكاء الاصطناعي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: white;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #000;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      color: #FFD700;
+      box-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .chat-container {
+      max-width: 800px;
+      margin: 30px auto;
+      background-color: #2b2b2b;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    .chat-box {
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      background-color: #1f1f1f;
+    }
+
+    .user-msg, .bot-msg {
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .user-msg {
+      background-color: #333;
+      text-align: right;
+    }
+
+    .bot-msg {
+      background-color: #444;
+      text-align: left;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-area input {
+      flex-grow: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .input-area button {
+      padding: 10px 15px;
+      background-color: #FFD700;
+      color: black;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .input-area button:hover {
+      background-color: #e6c200;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    الدردشة مع الذكاء الاصطناعي
+  </header>
+
+  
+<nav class="navbar">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+    <li><a href="tshirt.html"><i class="fas fa-tshirt"></i> التيشيرتات</a></li>
+    <li><a href="pants.html"><i class="fas fa-user-tag"></i> البناطيل</a></li>
+    <li><a href="shipping.html"><i class="fas fa-shipping-fast"></i> معلومات الشحن</a></li>
+    <li><a href="contact.html"><i class="fas fa-envelope"></i> تواصل معنا</a></li>
+    <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+    <li><a href="policy.html"><i class="fas fa-sync-alt"></i> سياسة الإرجاع</a></li>
+  </ul>
+</nav>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+}
+
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navbar {
+  background: linear-gradient(-45deg, #2c2c2c, #000, #444, #111);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  padding: 15px 0;
+  box-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar li {
+  margin: 0 15px;
+}
+
+.navbar a {
+  color: #FFD700;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-shadow: 0 0 6px #FFD700;
+}
+
+.navbar a:hover {
+  color: white;
+  text-shadow: 0 0 8px white, 0 0 20px #FFD700;
+  transform: scale(1.1);
+}
+
+
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar li {
+    margin: 10px 0;
+  }
+}
+</style>
+
+  <div class="chat-container">
+    <div class="chat-box" id="chatBox">
+      <div class="bot-msg">مرحباً! كيف يمكنني مساعدتك اليوم؟</div>
+    </div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="اكتب رسالتك هنا...">
+      <button onclick="sendMessage()">إرسال</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatBox = document.getElementById("chatBox");
+
+      const userText = input.value.trim();
+      if (userText === "") return;
+
+      // عرض رسالة المستخدم
+      const userMsg = document.createElement("div");
+      userMsg.className = "user-msg";
+      userMsg.textContent = userText;
+      chatBox.appendChild(userMsg);
+
+      // محاكاة رد الذكاء الاصطناعي
+      const botMsg = document.createElement("div");
+      botMsg.className = "bot-msg";
+      botMsg.textContent = "جاري معالجة استفسارك...";
+
+      setTimeout(() => {
+        botMsg.textContent = "تم إرسال استفسارك إلى صاحب الموقع، سيتم الرد قريباً. شكرًا لتواصلك 😊";
+      }, 1000);
+
+      chatBox.appendChild(botMsg);
+      input.value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الصفحة الرئيسية</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to right, #1a1a1a, #2c2c2c);
+      color: white;
+    }
+
+    /* شريط التنقل */
+    nav {
+      background: linear-gradient(to right, #FFD700, #444);
+      padding: 15px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 0 10px gold;
+    }
+
+    nav a {
+      color: black;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    /* البنر */
+    .banner {
+      background-image: url('banner.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 300px;
+      border-radius: 10px;
+      margin: 15px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .buttons-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .main-btn {
+      background: linear-gradient(45deg, #FFD700, #555);
+      border: none;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: black;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .main-btn:hover {
+      box-shadow: 0 0 15px gold;
+    }
+
+    .product-box {
+      background: #333;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px auto;
+      width: 80%;
+      display: none;
+      box-shadow: 0 0 10px #888;
+    }
+
+    .educational-board {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 40px 20px;
+      box-shadow: 0 0 10px #999;
+    }
+
+    .educational-board h3 {
+      color: #FFD700;
+    }
+
+    .chat-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: linear-gradient(45deg, #FFD700, #333);
+      color: black;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 10px gold;
+    }
+
+    .chat-btn:hover {
+      background: #fff700;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+    <li><a href="tshirt.html"><i class="fas fa-tshirt"></i> التيشيرتات</a></li>
+    <li><a href="pants.html"><i class="fas fa-user-tag"></i> البناطيل</a></li>
+    <li><a href="shipping.html"><i class="fas fa-shipping-fast"></i> معلومات الشحن</a></li>
+    <li><a href="contact.html"><i class="fas fa-envelope"></i> تواصل معنا</a></li>
+    <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+    <li><a href="policy.html"><i class="fas fa-sync-alt"></i> سياسة الإرجاع</a></li>
+  </ul>
+</nav>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+}
+
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navbar {
+  background: linear-gradient(-45deg, #2c2c2c, #000, #444, #111);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  padding: 15px 0;
+  box-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar li {
+  margin: 0 15px;
+}
+
+.navbar a {
+  color: #FFD700;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-shadow: 0 0 6px #FFD700;
+}
+
+.navbar a:hover {
+  color: white;
+  text-shadow: 0 0 8px white, 0 0 20px #FFD700;
+  transform: scale(1.1);
+}
+
+
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar li {
+    margin: 10px 0;
+  }
+}
+</style>
+
+
+<!-- البنر -->
+<div class="banner"></div>
+
+<!-- الأزرار الرئيسية -->
+<div class="buttons-container">
+  <button class="main-btn" onclick="showTshirt()">عرض التيشرت</button>
+  <button class="main-btn" onclick="showPants()">عرض البناطيل</button>
+</div>
+
+<!-- معلومات التيشرت -->
+<div id="tshirtBox" class="product-box">
+  <h3>تيشرت قطني مريح وجاهز للطباعة</h3>
+  <button class="main-btn" onclick="addToCart('تيشرت')">إضافة إلى العربة</button>
+  <button class="main-btn" onclick="location.href='tshirt.html'">ابدأ التصميم</button>
+</div>
+
+<!-- معلومات البنطلون -->
+<div id="pantsBox" class="product-box">
+  <h3>بنطلون مريح وعصري بألوان متعددة</h3>
+  <button class="main-btn" onclick="addToCart('بنطلون')">إضافة إلى العربة</button>
+  <button class="main-btn" onclick="location.href='pants.html'">ابدأ التصميم</button>
+</div>
+
+<!-- اللوحة التعليمية -->
+<div class="educational-board">
+  <h3>كيفية استخدام الموقع:</h3>
+  <ul>
+    <li>اختر نوع المنتج الذي ترغب به (تيشرت أو بنطلون).</li>
+    <li>أضفه إلى العربة.</li>
+    <li>ابدأ تصميمك بكل سهولة.</li>
+    <li>تواصل مع الذكاء الاصطناعي لأي استفسار.</li>
+    <li>أكمل طلبك بخطوات بسيطة وسريعة.</li>
+  </ul>
+</div>
+
+<!-- زر الدردشة -->
+<button class="chat-btn" onclick="location.href='chat.html'">💬 دردشة مع الذكاء الاصطناعي</button>
+
+<!-- جافا سكريبت -->
+<script>
+  function showTshirt() {
+    document.getElementById('tshirtBox').style.display = 'block';
+    document.getElementById('pantsBox').style.display = 'none';
+  }
+
+  function showPants() {
+    document.getElementById('pantsBox').style.display = 'block';
+    document.getElementById('tshirtBox').style.display = 'none';
+  }
+
+  function addToCart(item) {
+    alert(item + ' تم إضافته إلى العربة بنجاح ✅');
+  }
+</script>
+
+</body>
+</html>
